@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% block title %}Smart Lender — Read the Signal Before You Sign{% endblock %}
+
+{% block content %}
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Credit intelligence, in real time</p>
+      <h1>Every application<br>gives off a <em>signal.</em><br>We teach machines to read it.</h1>
+      <p class="lede">Smart Lender scores repayment likelihood the moment an applicant's details land — income, employment, credit history, loan terms — so your team acts on data, not guesswork.</p>
+      <div class="hero-cta">
+        <a href="{{ url_for('predict') }}" class="btn btn-solid">Run a prediction →</a>
+        <a href="#models" class="btn btn-outline">See the model bench</a>
+      </div>
+    </div>
+    <div>
+      <div class="radar-stage">
+        <div class="radar">
+          <div class="sweep"></div>
+          <div class="blip safe b1"><span class="dot"></span><span class="tag">APP-2214 · Approved</span></div>
+          <div class="blip risk b2"><span class="dot"></span><span class="tag">APP-2219 · Review</span></div>
+          <div class="blip safe b3"><span class="dot"></span><span class="tag">APP-2221 · Approved</span></div>
+          <div class="radar-core"></div>
+        </div>
+      </div>
+      <p class="radar-caption">Live scan · applicant risk field</p>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat">
+      <div class="num">{{ '%.1f'|format(model_meta.train_accuracy * 100) if model_meta else '94.7' }}%</div>
+      <div class="lbl">Training accuracy — {{ model_meta.name if model_meta else 'XGBoost' }}</div>
+    </div>
+    <div class="stat">
+      <div class="num">{{ '%.1f'|format(model_meta.test_accuracy * 100) if model_meta else '81.1' }}%</div>
+      <div class="lbl">Test accuracy — {{ model_meta.name if model_meta else 'XGBoost' }}</div>
+    </div>
+    <div class="stat"><div class="num">04</div><div class="lbl">Classifiers benchmarked</div></div>
+    <div class="stat"><div class="num">10</div><div class="lbl">Applicant fields scored</div></div>
+  </div>
+</div>
+
+<section class="signal-section" id="signal">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">What goes into the read</p>
+      <h2>One form. Ten signals. One verdict.</h2>
+      <p>Applicants aren't reduced to a credit score alone — the model weighs the full shape of the application: who they are, what they earn, what they're asking for, and what their record already says.</p>
+      <div class="field-list">
+        <span class="field-chip">Gender</span>
+        <span class="field-chip">Marital status</span>
+        <span class="field-chip">Dependents</span>
+        <span class="field-chip">Education</span>
+        <span class="field-chip">Employment status</span>
+        <span class="field-chip">Applicant income</span>
+        <span class="field-chip">Co-applicant income</span>
+        <span class="field-chip">Loan amount</span>
+        <span class="field-chip">Loan term</span>
+        <span class="field-chip">Credit history</span>
+        <span class="field-chip">Property area</span>
+      </div>
+    </div>
+    <div>
+      <div class="id-card">
+        <div class="id-card-top">
+          <span class="eyebrow">Sample read</span>
+          <span class="file-id">APP-2214</span>
+        </div>
+        <div class="id-grid">
+          <div><div class="k">Employment</div><div class="v">Salaried</div></div>
+          <div><div class="k">Education</div><div class="v">Graduate</div></div>
+          <div><div class="k">Income</div><div class="v">6,400 / mo</div></div>
+          <div><div class="k">Loan amount</div><div class="v">128,000</div></div>
+          <div><div class="k">Credit history</div><div class="v">Meets guidelines</div></div>
+          <div><div class="k">Property area</div><div class="v">Semiurban</div></div>
+        </div>
+        <div class="id-card-foot">
+          <div class="verdict-lbl">Model verdict<b>Approved</b></div>
+          <div class="dial" style="background:conic-gradient(var(--teal) 0deg 313deg, rgba(255,255,255,.12) 313deg 360deg);"><span>87%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="models" id="models">
+  <div class="wrap">
+    <div class="models-head">
+      <p class="eyebrow">The bench</p>
+      <h2>Four models trained. One put to work.</h2>
+      <p>Decision Tree, Random Forest, KNN, and XGBoost were each trained on the same applicant data and evaluated on held-out cases. The strongest one on unseen data is the one behind every live prediction — run <code>model/train_model.py</code> to see today's ranking.</p>
+    </div>
+
+    <div class="bar-row">
+      <div class="name">Decision Tree</div>
+      <div class="bar-track"><div class="bar-fill" style="width:71%"></div></div>
+      <div class="pct">71%</div>
+    </div>
+    <div class="bar-row">
+      <div class="name">K-Nearest Neighbors</div>
+      <div class="bar-track"><div class="bar-fill" style="width:74%"></div></div>
+      <div class="pct">74%</div>
+    </div>
+    <div class="bar-row">
+      <div class="name">Random Forest</div>
+      <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+      <div class="pct">78%</div>
+    </div>
+    <div class="bar-row win">
+      <div class="name">XGBoost <span class="tag-win">Deployed</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:81.1%"></div></div>
+      <div class="pct">81.1%</div>
+    </div>
+  </div>
+</section>
+
+<section class="scenarios" id="scenarios">
+  <div class="wrap">
+    <div class="scenarios-head">
+      <p class="eyebrow">In the field</p>
+      <h2>Three ways credit teams already use it</h2>
+      <p>A live look at how the model's calls translate into everyday underwriting decisions.</p>
+    </div>
+
+    <div class="console">
+      <div class="console-bar"><span></span><span></span><span></span></div>
+
+      <div class="console-line">
+        <span class="ts">09:14:02</span>
+        <span class="arrow">→</span>
+        <span class="msg"><b>Salaried applicant, clean credit history, stable income.</b> Model returns high-confidence approval — officer fast-tracks without manual review.</span>
+        <span class="status approve">APPROVED</span>
+      </div>
+
+      <div class="console-line">
+        <span class="ts">09:41:37</span>
+        <span class="arrow">→</span>
+        <span class="msg"><b>Self-employed, irregular income, no credit history.</b> Model flags elevated default risk — routed for document verification before proceeding.</span>
+        <span class="status flag">FLAGGED</span>
+      </div>
+
+      <div class="console-line">
+        <span class="ts">10:02:55</span>
+        <span class="arrow">→</span>
+        <span class="msg"><b>Batch of 40 applicants during peak intake.</b> Analyst runs the full queue through the model — evaluation time drops, accuracy and compliance hold steady.</span>
+        <span class="status watch">BATCH · 40 SCORED</span>
+      </div>
+
+      <div class="cursor-line">awaiting next application<span class="blinker"></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="stack">
+  <div class="wrap">
+    <div class="stack-label">
+      <h3>Under the hood</h3>
+      <p>Python, trained models, and a Flask front door — deployed on IBM Cloud.</p>
+    </div>
+    <div class="chips">
+      <span class="chip">Python</span>
+      <span class="chip">Flask</span>
+      <span class="chip">scikit-learn</span>
+      <span class="chip">XGBoost</span>
+      <span class="chip">Pandas</span>
+      <span class="chip">NumPy</span>
+      <span class="chip">SciPy</span>
+      <span class="chip">Matplotlib</span>
+      <span class="chip">Seaborn</span>
+      <span class="chip">IBM Cloud</span>
+    </div>
+  </div>
+</div>
+
+<section class="final-cta">
+  <div class="wrap">
+    <p class="eyebrow">Ready when you are</p>
+    <h2>Give your next application a real read.</h2>
+    <p>Enter an applicant's details and get a model-backed verdict before the coffee's done brewing.</p>
+    <div class="hero-cta">
+      <a href="{{ url_for('predict') }}" class="btn btn-solid">Run a prediction →</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

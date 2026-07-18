@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Smart Lender — Prediction Result{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+  <div class="wrap">
+    <p class="eyebrow">Result dossier</p>
+    <h1>Prediction result</h1>
+    <p>Model-backed read on the applicant submitted just now.</p>
+  </div>
+</header>
+
+<div class="result-wrap">
+
+  {% if not model_ready %}
+    <div class="verdict-panel" style="grid-template-columns:1fr;">
+      <div class="verdict-text">
+        <p class="label">No trained model found</p>
+        <h2>Run the training script first</h2>
+        <p>No <code>model/credit_model.pkl</code> was found. From the project root, run
+        <code>python model/generate_dataset.py</code> then <code>python model/train_model.py</code>,
+        then submit this form again.</p>
+      </div>
+    </div>
+  {% else %}
+    {% set is_approved = prediction == 'Y' %}
+    <div class="verdict-panel">
+      <div class="verdict-text">
+        <p class="label">Model verdict · {{ model_name }}</p>
+        {% if is_approved %}
+          <h2 class="approve">Loan likely to repay</h2>
+          <p>Based on the details submitted, the model finds this applicant a strong candidate for approval. No credit-history exceptions were flagged.</p>
+        {% else %}
+          <h2 class="decline">Elevated default risk</h2>
+          <p>The profile matches patterns associated with higher default risk. Route this application for manual review and document verification before proceeding.</p>
+        {% endif %}
+        {% if confidence is not none %}
+        <div class="confidence">
+          <span class="num">{{ confidence }}%</span>
+          <span>model confidence</span>
+        </div>
+        {% endif %}
+      </div>
+
+      {% if confidence is not none %}
+      <div style="position:relative;">
+        <div class="big-dial {{ 'approve' if is_approved else 'decline' }}"
+             style="background:conic-gradient({{ 'var(--teal)' if is_approved else 'var(--coral)' }} 0deg {{ (confidence / 100 * 360) | round(0) }}deg, var(--mist-2) {{ (confidence / 100 * 360) | round(0) }}deg 360deg);">
+          <span>{{ confidence }}%</span>
+        </div>
+        <span class="big-dial-label">{{ 'approved' if is_approved else 'review' }}</span>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="summary-head">
+      <span class="eyebrow" style="margin:0;">Applicant profile</span>
+      <h3>Submitted details</h3>
+    </div>
+    <table class="summary">
+      <tr><td class="k">Gender</td><td class="v">{{ applicant.Gender }}</td></tr>
+      <tr><td class="k">Marital status</td><td class="v">{{ applicant.Married }}</td></tr>
+      <tr><td class="k">Dependents</td><td class="v">{{ applicant.Dependents }}</td></tr>
+      <tr><td class="k">Education</td><td class="v">{{ applicant.Education }}</td></tr>
+      <tr><td class="k">Employment status</td><td class="v">{{ applicant.Self_Employed }}</td></tr>
+      <tr><td class="k">Applicant income</td><td class="v">{{ applicant.ApplicantIncome }}</td></tr>
+      <tr><td class="k">Co-applicant income</td><td class="v">{{ applicant.CoapplicantIncome }}</td></tr>
+      <tr><td class="k">Loan amount</td><td class="v">{{ applicant.LoanAmount }}</td></tr>
+      <tr><td class="k">Loan term (days)</td><td class="v">{{ applicant.Loan_Amount_Term }}</td></tr>
+      <tr><td class="k">Credit history</td><td class="v">{{ applicant.Credit_History }}</td></tr>
+      <tr><td class="k">Property area</td><td class="v">{{ applicant.Property_Area }}</td></tr>
+    </table>
+  {% endif %}
+
+  <div class="actions">
+    <a class="btn btn-solid" href="{{ url_for('predict') }}" style="background:var(--midnight);color:#fff;">Evaluate another applicant</a>
+    <a class="btn btn-outline-dark" href="{{ url_for('home') }}">Return to overview</a>
+  </div>
+</div>
+
+{% endblock %}

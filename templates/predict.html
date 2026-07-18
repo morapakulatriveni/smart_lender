@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}Smart Lender — New Application{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+  <div class="wrap">
+    <p class="eyebrow">New application</p>
+    <h1>Applicant intake</h1>
+    <p>Enter the details below exactly as submitted by the applicant. The model reads all fields together — leaving one blank may affect the confidence of the prediction.</p>
+  </div>
+</header>
+
+<div class="form-wrap">
+  <form class="dossier" action="{{ url_for('submit') }}" method="POST">
+
+    <div class="f-section">
+      <div class="f-section-head">
+        <span class="f-section-num">01</span>
+        <h2>Applicant profile</h2>
+      </div>
+      <div class="f-grid">
+        <div class="f-field">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender" required>
+            <option value="" disabled selected>Select</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+        <div class="f-field">
+          <label for="married">Marital status</label>
+          <select id="married" name="married" required>
+            <option value="" disabled selected>Select</option>
+            <option value="Yes">Married</option>
+            <option value="No">Unmarried</option>
+          </select>
+        </div>
+        <div class="f-field">
+          <label for="dependents">Dependents</label>
+          <select id="dependents" name="dependents" required>
+            <option value="" disabled selected>Select</option>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3+">3+</option>
+          </select>
+        </div>
+        <div class="f-field">
+          <label for="education">Education</label>
+          <select id="education" name="education" required>
+            <option value="" disabled selected>Select</option>
+            <option value="Graduate">Graduate</option>
+            <option value="Not Graduate">Not Graduate</option>
+          </select>
+        </div>
+        <div class="f-field">
+          <label for="self_employed">Employment status</label>
+          <select id="self_employed" name="self_employed" required>
+            <option value="" disabled selected>Select</option>
+            <option value="No">Salaried</option>
+            <option value="Yes">Self-employed</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="f-section">
+      <div class="f-section-head">
+        <span class="f-section-num">02</span>
+        <h2>Income &amp; loan financials</h2>
+      </div>
+      <div class="f-grid">
+        <div class="f-field">
+          <label for="applicant_income">Applicant income (monthly)</label>
+          <input type="number" id="applicant_income" name="applicant_income" min="0" step="1" required>
+        </div>
+        <div class="f-field">
+          <label for="coapplicant_income">Co-applicant income (monthly)</label>
+          <input type="number" id="coapplicant_income" name="coapplicant_income" min="0" step="1" value="0">
+        </div>
+        <div class="f-field">
+          <label for="loan_amount">Loan amount (in thousands)</label>
+          <input type="number" id="loan_amount" name="loan_amount" min="0" step="1" required>
+        </div>
+        <div class="f-field">
+          <label for="loan_amount_term">Loan term (days)</label>
+          <input type="number" id="loan_amount_term" name="loan_amount_term" min="0" step="1" placeholder="e.g. 360" required>
+        </div>
+      </div>
+    </div>
+
+    <div class="f-section">
+      <div class="f-section-head">
+        <span class="f-section-num">03</span>
+        <h2>Credit &amp; property</h2>
+      </div>
+      <div class="f-grid">
+        <div class="f-field">
+          <label for="credit_history">Credit history</label>
+          <select id="credit_history" name="credit_history" required>
+            <option value="" disabled selected>Select</option>
+            <option value="1">Meets guidelines</option>
+            <option value="0">Does not meet guidelines</option>
+          </select>
+          <span class="hint">Whether the applicant's credit record meets standard lending guidelines.</span>
+        </div>
+        <div class="f-field">
+          <label for="property_area">Property area</label>
+          <select id="property_area" name="property_area" required>
+            <option value="" disabled selected>Select</option>
+            <option value="Urban">Urban</option>
+            <option value="Semiurban">Semiurban</option>
+            <option value="Rural">Rural</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-bar">
+      <p class="note">Submitting runs the applicant profile through the deployed model and opens the result dossier.</p>
+      <button type="submit" class="submit">Submit for prediction →</button>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}
